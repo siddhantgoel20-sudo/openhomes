@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openhomes.co.in/sitemap.xml
