@@ -84,6 +84,39 @@ Same file, `DESIGNS` block. Same rules. `status` is `"Reference"`, `"Concept"` o
 
 ---
 
+## Change the hero showcase (the fading images)
+
+`assets/js/data.js` → the `SHOWCASE` block.
+
+Each slide has an `image` and a `caption`. To swap a photo without touching any code,
+**save your photo over the existing file, keeping the same filename** —
+e.g. replace `assets/img/showcase-1.jpg` with your own `showcase-1.jpg`.
+
+Recommended size: **1200 × 1500 px** (portrait, 4:5).
+
+To add a fourth slide, copy one block and point `image` at a new file.
+
+---
+
+## Replacing any placeholder image
+
+Every placeholder shows its own filename and required pixel size. Save your photo
+over the file of the same name in `assets/img/` and it appears automatically.
+
+| File | Size | Where it shows |
+|---|---|---|
+| `showcase-1/2/3.jpg` | 1200 × 1500 | Homepage hero carousel |
+| `project-{slug}.jpg` | 1600 × 1100 | Project cards |
+| `design-{slug}.jpg` | 1600 × 1100 | Design Library cards |
+| `founder-gaurav.jpg` | 800 × 1000 | About page |
+| `founder-siddhant.jpg` | 800 × 1000 | About page |
+| `og.jpg` | 1200 × 630 | Social sharing preview |
+
+For a new project, name the file `project-your-slug.jpg` to match the `slug` in `data.js`,
+then set `image: "/assets/img/project-your-slug.jpg"`.
+
+---
+
 ## Add photos
 
 1. Resize first — go to **squoosh.app**, set width to **1600px**, export as **WebP**, keep under 250 KB

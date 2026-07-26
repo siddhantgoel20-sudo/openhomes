@@ -36,8 +36,39 @@ const SITE = {
   linkedin:  "",
 
   // Paste your Google Apps Script Web App URL here (see docs/form-setup.md)
-  formEndpoint: ""
+  formEndpoint: "",
+
+  // Portrait images. Replace the file in /assets/img/ keeping the same name.
+  images: {
+    founderGaurav:   "/assets/img/founder-gaurav.jpg",
+    founderSiddhant: "/assets/img/founder-siddhant.jpg"
+  }
 };
+
+/* ---------------------------------------------------------
+   1b. HOMEPAGE SHOWCASE  — the fading images in the hero
+   ---------------------------------------------------------
+   Drop your photo into /assets/img/ using the SAME filename
+   and it appears automatically. No code change needed.
+   Recommended size: 1200 x 1500 px (portrait, 4:5).
+   --------------------------------------------------------- */
+const SHOWCASE = [
+  {
+    image:   "/assets/img/showcase-1.jpg",
+    caption: "Bathroom fittings imported from Dubai",
+    alt:     "Bathroom with imported fittings"
+  },
+  {
+    image:   "/assets/img/showcase-2.jpg",
+    caption: "Electronic curtains sourced from China",
+    alt:     "Living room with motorised curtains"
+  },
+  {
+    image:   "/assets/img/showcase-3.jpg",
+    caption: "Pergola sourced from China",
+    alt:     "Terrace pergola"
+  }
+];
 
 /* ---------------------------------------------------------
    2. PACKAGES
@@ -155,8 +186,8 @@ const PROJECTS = [
     package: "Luxury",
     scope: "Full home interiors",
     status: "Completed",
-    image: "",                    // e.g. "/assets/img/villa-cover.webp"
-    imageAlt: "",
+    image: "/assets/img/project-villa-g2.jpg",
+    imageAlt: "Family villa, Ghaziabad",
     highlight: "Premium bathroom fittings and lighting imported directly from Dubai.",
     summary: "The family's own villa — the project where the Open Homes way of working was first built and tested end to end.",
     brief: "",
@@ -177,8 +208,8 @@ const PROJECTS = [
     package: "Premium",
     scope: "Full home interiors",
     status: "Completed",
-    image: "",
-    imageAlt: "",
+    image: "/assets/img/project-apartment-3bhk.jpg",
+    imageAlt: "3BHK apartment, Ghaziabad",
     highlight: "Reference images from Pinterest translated into buildable joinery detail.",
     summary: "A family apartment reworked for light and flow, with custom joinery replacing the standard modular look.",
     brief: "",
@@ -209,8 +240,8 @@ const DESIGNS = [
     materials: ["Fluted MDF with veneer", "Concealed LED", "Brushed metal trim"],
     sourcing: "India — custom fabrication",
     status: "Executed",
-    image: "",
-    imageAlt: "",
+    image: "/assets/img/design-fluted-panel-living.jpg",
+    imageAlt: "Fluted panel living wall",
     description: "A full-height fluted panel behind the television, with a recessed lighting channel that washes the texture at night.",
     adaptable: ["Panel width and depth", "Veneer or paint finish", "Integrated storage or open shelving"],
     relatedProject: "apartment-3bhk"
@@ -227,8 +258,8 @@ const DESIGNS = [
     materials: ["Quartz worktop", "Lacquer shutters", "Soft-close hardware"],
     sourcing: "India — fabrication · Europe — appliances",
     status: "Concept",
-    image: "",
-    imageAlt: "",
+    image: "/assets/img/design-open-kitchen-island.jpg",
+    imageAlt: "Open kitchen with island",
     description: "A kitchen opened into the dining area with an island that carries the hob, storage and informal seating.",
     adaptable: ["Island size and orientation", "Worktop material", "Appliance specification"],
     relatedProject: ""
