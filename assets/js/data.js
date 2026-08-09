@@ -55,7 +55,7 @@ const SITE = {
 const SHOWCASE = [
   {
     image:   "/assets/img/showcase-1.jpg",
-    caption: "Rooftop deck — pergola and jacuzzi imported from China at half the Indian cost",
+    caption: "Rooftop party deck — executed at 50% of supplier-quoted cost",
     alt:     "Rooftop party deck with glass pergola and jacuzzi"
   },
   {

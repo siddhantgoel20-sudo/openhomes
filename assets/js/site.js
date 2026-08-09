@@ -318,9 +318,10 @@
 
     stage.innerHTML =
       slides.map(function (s2, i) {
+        var lazy = (i === 0 ? '' : ' loading="lazy"');
         return '<div class="showcase-slide' + (i === 0 ? ' on' : '') + '" data-i="' + i + '">' +
-                 '<img src="' + esc(s2.image) + '" alt="' + esc(s2.alt || '') + '"' +
-                 (i === 0 ? '' : ' loading="lazy"') + ' decoding="async">' +
+                 '<img class="showcase-bg" src="' + esc(s2.image) + '" alt=""' + lazy + ' aria-hidden="true" decoding="async">' +
+                 '<img class="showcase-fg" src="' + esc(s2.image) + '" alt="' + esc(s2.alt || '') + '"' + lazy + ' decoding="async">' +
                  (s2.caption ? '<div class="showcase-cap"><span>' + esc(s2.caption) + '</span></div>' : '') +
                '</div>';
       }).join('') +
