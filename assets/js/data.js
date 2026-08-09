@@ -50,23 +50,23 @@ const SITE = {
    ---------------------------------------------------------
    Drop your photo into /assets/img/ using the SAME filename
    and it appears automatically. No code change needed.
-   Recommended size: 1200 x 1500 px (portrait, 4:5).
+   Recommended size: 1600 x 1066 px (landscape, 3:2).
    --------------------------------------------------------- */
 const SHOWCASE = [
   {
     image:   "/assets/img/showcase-1.jpg",
-    caption: "Bathroom fittings imported from Dubai",
-    alt:     "Bathroom with imported fittings"
+    caption: "Rooftop deck — pergola and jacuzzi imported from China at half the Indian cost",
+    alt:     "Rooftop party deck with glass pergola and jacuzzi"
   },
   {
     image:   "/assets/img/showcase-2.jpg",
-    caption: "Electronic curtains sourced from China",
-    alt:     "Living room with motorised curtains"
+    caption: "Fully automated high-end bathroom fittings, imported from Dubai",
+    alt:     "Marble bathroom with imported automated fittings and whirlpool bath"
   },
   {
     image:   "/assets/img/showcase-3.jpg",
-    caption: "Pergola sourced from China",
-    alt:     "Terrace pergola"
+    caption: "Elevator installed in a G+2 villa, opening onto the roof",
+    alt:     "Glass capsule elevator rising through a slatted timber ceiling"
   }
 ];
 

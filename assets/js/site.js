@@ -306,7 +306,7 @@
   if (stage && typeof SHOWCASE !== 'undefined' && SHOWCASE.length) {
     var slides = SHOWCASE;
     var idx = 0, timer = null;
-    var DWELL = 5200;
+    var DWELL = 3600;
 
     stage.innerHTML =
       slides.map(function (s2, i) {
