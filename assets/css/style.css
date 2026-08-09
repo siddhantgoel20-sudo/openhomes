@@ -298,17 +298,37 @@ main{padding-top:var(--hdr-h)}
   text-transform:uppercase;color:var(--ink-3);
 }
 
-/* Phone-only plain statement of position (matrix is hidden there) */
-.offer-list{display:none;list-style:none;border-top:1px solid var(--line)}
-.offer-list li{
-  display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start;
-  padding:15px 0;border-bottom:1px solid var(--line);
+/* Small screens: the three-way matrix cannot be read, so we state our own
+   position plainly. Styled in full here so it never falls back to raw bullets. */
+.offer-list{
+  display:none;
+  list-style:none;margin:0;padding:0;
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  background:var(--paper);
 }
+.offer-list > li{
+  list-style:none;margin:0;
+  padding:16px 18px 18px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.offer-list > li:last-child{border-bottom:0}
 .offer-list .k{
-  font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--olive);padding-top:4px;
+  display:block;
+  font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--olive);
+  margin-bottom:7px;padding-left:17px;position:relative;
 }
-.offer-list .v{font-size:.96rem;line-height:1.4;color:var(--ink)}
+.offer-list .k::before{
+  content:'';position:absolute;left:0;top:5px;width:8px;height:8px;
+  border-left:1.5px solid var(--olive);border-bottom:1.5px solid var(--olive);
+  transform:rotate(-45deg);
+}
+.offer-list .v{
+  display:block;
+  font-size:1rem;line-height:1.42;color:var(--ink);font-weight:500;
+  padding-left:17px;
+}
 
 /* ============================================================
    PACKAGES — specifications open by default
@@ -626,6 +646,10 @@ footer{background:var(--dark);color:var(--on-dark);padding:40px 0 24px}
   .founder{grid-template-columns:1fr;gap:28px}
   .portrait{max-width:300px}
   .f-top{grid-template-columns:1fr;gap:36px}
+
+  /* Three-way comparison is unreadable below this width */
+  .mx{display:none !important}
+  .offer-list{display:block}
 }
 @media(max-width:640px){
   body{font-size:16px}
@@ -639,9 +663,7 @@ footer{background:var(--dark);color:var(--on-dark);padding:40px 0 24px}
   .modal-hd{padding:56px 24px 32px}
   .modal-bd{padding:30px 24px 44px}
   .princ-i{padding:26px 22px 30px}
-  /* Three-way comparison cannot be read on a phone. Show our position instead. */
-  .mx{display:none}
-  .offer-list{display:block}
+
 
   /* Flow becomes a vertical run with the connector on the left */
   .flow{grid-template-columns:1fr;row-gap:0}
