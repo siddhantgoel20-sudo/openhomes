@@ -92,7 +92,7 @@ Each slide has an `image` and a `caption`. To swap a photo without touching any 
 **save your photo over the existing file, keeping the same filename** —
 e.g. replace `assets/img/showcase-1.jpg` with your own `showcase-1.jpg`.
 
-Recommended size: **1600 × 1066 px** (landscape, 3:2).
+**Any shape works** — portrait, landscape or square. The whole photo is always shown, padded to fit. Keep the longest edge around **1500 px** and the file under **250 KB**. Landscape photos fill the frame best.
 
 To add a fourth slide, copy one block and point `image` at a new file.
 
@@ -105,7 +105,7 @@ over the file of the same name in `assets/img/` and it appears automatically.
 
 | File | Size | Where it shows |
 |---|---|---|
-| `showcase-1/2/3.jpg` | 1600 × 1066 | Homepage hero carousel |
+| `showcase-1/2/3.jpg` | any shape, ~1500px long edge | Homepage hero carousel |
 | `project-{slug}.jpg` | 1600 × 1100 | Project cards |
 | `design-{slug}.jpg` | 1600 × 1100 | Design Library cards |
 | `founder-gaurav.jpg` | 800 × 1000 | About page |

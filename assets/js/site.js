@@ -308,16 +308,25 @@
     var idx = 0, timer = null;
     var DWELL = 3600;
 
+    var arrow = function (dir) {
+      var d = dir === 'prev' ? 'M15 18l-6-6 6-6' : 'M9 6l6 6-6 6';
+      return '<button type="button" class="showcase-nav ' + dir + '" data-step="' +
+             (dir === 'prev' ? -1 : 1) + '" aria-label="' +
+             (dir === 'prev' ? 'Previous image' : 'Next image') + '">' +
+             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
+    };
+
     stage.innerHTML =
       slides.map(function (s2, i) {
         return '<div class="showcase-slide' + (i === 0 ? ' on' : '') + '" data-i="' + i + '">' +
                  '<img src="' + esc(s2.image) + '" alt="' + esc(s2.alt || '') + '"' +
                  (i === 0 ? '' : ' loading="lazy"') + ' decoding="async">' +
-                 (s2.caption ? '<div class="showcase-cap">' + esc(s2.caption) + '</div>' : '') +
+                 (s2.caption ? '<div class="showcase-cap"><span>' + esc(s2.caption) + '</span></div>' : '') +
                '</div>';
       }).join('') +
       (slides.length > 1
-        ? '<div class="showcase-dots" role="tablist" aria-label="Showcase">' +
+        ? arrow('prev') + arrow('next') +
+          '<div class="showcase-dots" role="tablist" aria-label="Showcase">' +
             slides.map(function (s2, i) {
               return '<button type="button" role="tab" data-go="' + i + '"' +
                      ' aria-selected="' + (i === 0) + '"' +
@@ -343,10 +352,17 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
     stage.addEventListener('click', function (e) {
+      var step = e.target.closest('[data-step]');
+      if (step) { show(idx + parseInt(step.getAttribute('data-step'), 10)); start(); return; }
       var b = e.target.closest('[data-go]');
       if (!b) return;
       show(parseInt(b.getAttribute('data-go'), 10));
       start();
+    });
+
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft')  { show(idx - 1); start(); }
+      if (e.key === 'ArrowRight') { show(idx + 1); start(); }
     });
     stage.addEventListener('mouseenter', stop);
     stage.addEventListener('mouseleave', start);
