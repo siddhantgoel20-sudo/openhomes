@@ -1,5 +1,5 @@
 /* ============================================================
-   OPEN HOMES — CONTENT FILE
+   OPEN HOMES: CONTENT FILE
    ------------------------------------------------------------
    This is the ONLY file you need to edit to:
      • change contact details or social links
@@ -11,11 +11,11 @@
      • Keep the quotes and commas exactly as they are.
      • To hide something without deleting it, set  active:false
      • Leave a field as ""  (empty) and it will not be displayed.
-       Never write "TBD" or "Coming soon" — just leave it empty.
+       Never write "TBD" or "Coming soon". Just leave it empty.
    ============================================================ */
 
 /* ---------------------------------------------------------
-   1. SITE CONFIG  — contact details, socials, service area
+   1. SITE CONFIG: contact details, socials, service area
    --------------------------------------------------------- */
 const SITE = {
   brand: "Open Homes",
@@ -46,7 +46,7 @@ const SITE = {
 };
 
 /* ---------------------------------------------------------
-   1b. HOMEPAGE SHOWCASE  — the fading images in the hero
+   1b. HOMEPAGE SHOWCASE: the fading images in the hero
    ---------------------------------------------------------
    Drop your photo into /assets/img/ using the SAME filename
    and it appears automatically. No code change needed.
@@ -55,7 +55,7 @@ const SITE = {
 const SHOWCASE = [
   {
     image:   "/assets/img/showcase-1.jpg",
-    caption: "Rooftop party deck — executed at 50% of supplier-quoted cost",
+    caption: "Rooftop party deck, executed at 50% of supplier-quoted cost",
     alt:     "Rooftop party deck with glass pergola and jacuzzi"
   },
   {
@@ -85,7 +85,7 @@ const PACKAGES = [
       "Layout review and space planning",
       "Vitrified tile flooring to living, dining and kitchen",
       "Laminate flooring to bedrooms",
-      "Modular kitchen — laminate shutters, soft-close hardware",
+      "Modular kitchen with laminate shutters and soft-close hardware",
       "Modular wardrobes to all bedrooms",
       "POP false ceiling with concealed cove lighting",
       "Acrylic emulsion paint throughout",
@@ -106,11 +106,11 @@ const PACKAGES = [
       "Detailed layout study, including minor civil interventions",
       "Large-format vitrified or marble-effect tiling",
       "Engineered wood flooring to bedrooms",
-      "Modular kitchen — premium shutters, imported hardware, tall units",
+      "Modular kitchen with premium shutters, imported hardware and tall units",
       "Fluted, panelled or profile-shutter wardrobes",
       "Gypsum false ceiling with designed profiles and layered lighting",
       "Luxury emulsion, plus feature wall treatment",
-      "Bathrooms — rain shower, frameless glass, backlit mirror, vanity",
+      "Bathrooms with rain shower, frameless glass, backlit mirror and vanity",
       "Custom TV and feature wall joinery",
       "Wall panelling to living and master bedroom",
       "Smart switches and dimming control",
@@ -129,14 +129,14 @@ const PACKAGES = [
       "Full spatial redesign, including structural interventions where feasible",
       "Imported marble or natural stone to primary areas",
       "Solid wood or herringbone parquet to bedrooms",
-      "Bespoke kitchen — lacquer or veneer, integrated appliances",
+      "Bespoke kitchen in lacquer or veneer, with integrated appliances",
       "Floor-to-ceiling bespoke joinery and walk-in wardrobes",
       "Coffered, cove and multi-level ceiling design",
-      "Designer finishes — texture, veneer, stone cladding, wallpaper",
-      "Bathrooms — imported sanitaryware, freestanding tub or wellness fittings",
+      "Designer finishes: texture, veneer, stone cladding and wallpaper",
+      "Bathrooms with imported sanitaryware and a freestanding tub or wellness fittings",
       "Imported and specialist decorative lighting",
       "Motorised curtains and home automation integration",
-      "Lifestyle spaces — bar, home theatre, gym or study",
+      "Lifestyle spaces: bar, home theatre, gym or study",
       "Dedicated project manager on site",
       "Indicative timeline: 14–20 weeks"
     ]
@@ -146,14 +146,14 @@ const PACKAGES = [
     featured: false,
     name: "Custom",
     price: "₹20,000",
-    basis: "per week — design and consultancy",
+    basis: "per week, design and consultancy",
     positioning: "A project-specific solution for villas, major renovations, imported installations and homes that do not fit within a predetermined scope.",
     specs: [
       "Intensive design and consultancy engagement, billed weekly",
       "Site study, spatial planning and Vaastu review",
       "3D visualisation, mood boards and technical drawing set",
       "Material and finish specification across investment levels",
-      "Global sourcing — India, China, Dubai and Europe",
+      "Global sourcing across India, China, Dubai and Europe",
       "Supplier identification, quotation and customization management",
       "Bill of quantities and vendor comparison",
       "Craftsman and specialist fabricator coordination",
@@ -189,11 +189,11 @@ const PROJECTS = [
     image: "/assets/img/project-villa-g2.jpg",
     imageAlt: "Family villa, Ghaziabad",
     highlight: "Premium bathroom fittings and lighting imported directly from Dubai.",
-    summary: "The family's own villa — the project where the Open Homes way of working was first built and tested end to end.",
+    summary: "The family's own villa, the project where the Open Homes way of working was first built and tested end to end.",
     brief: "",
     challenge: "",
     design: [],                   // e.g. ["Double-height living volume", "Reworked staircase"]
-    sourcing: [],                 // e.g. ["Sanitaryware — Dubai", "Lighting — Europe"]
+    sourcing: [],                 // e.g. ["Sanitaryware: Dubai", "Lighting: Europe"]
     execution: [],
     tags: ["Villa", "Luxury"]
   },
@@ -238,7 +238,7 @@ const DESIGNS = [
     homeType: "2BHK, 3BHK",
     package: "Premium",
     materials: ["Fluted MDF with veneer", "Concealed LED", "Brushed metal trim"],
-    sourcing: "India — custom fabrication",
+    sourcing: "India, custom fabrication",
     status: "Executed",
     image: "/assets/img/design-fluted-panel-living.jpg",
     imageAlt: "Fluted panel living wall",
@@ -256,7 +256,7 @@ const DESIGNS = [
     homeType: "3BHK, 4BHK, Villa",
     package: "Premium",
     materials: ["Quartz worktop", "Lacquer shutters", "Soft-close hardware"],
-    sourcing: "India — fabrication · Europe — appliances",
+    sourcing: "India for fabrication, Europe for appliances",
     status: "Concept",
     image: "/assets/img/design-open-kitchen-island.jpg",
     imageAlt: "Open kitchen with island",

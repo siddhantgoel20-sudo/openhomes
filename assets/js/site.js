@@ -1,5 +1,5 @@
 /* ============================================================
-   OPEN HOMES — site behaviour
+   OPEN HOMES: site behaviour
    You should not need to edit this file. Content lives in data.js
    ============================================================ */
 (function () {
@@ -86,7 +86,10 @@
   /* ---------- Packages ---------- */
   var pkgWrap = $('[data-packages]');
   if (pkgWrap && typeof PACKAGES !== 'undefined') {
-    pkgWrap.innerHTML = PACKAGES.filter(function (p) { return p.active; }).map(function (p) {
+    var active = PACKAGES.filter(function (p) { return p.active; });
+
+    pkgWrap.innerHTML = active.map(function (p, i) {
+      var pid = 'spec-' + i;
       return '' +
         '<article class="pkg' + (p.featured ? ' feat' : '') + '">' +
           '<span class="tier">' + (p.featured ? 'Most enquired' : 'Package') + '</span>' +
@@ -94,13 +97,68 @@
           '<div class="price">' + esc(p.price) + '</div>' +
           '<div class="basis">' + esc(p.basis) + '</div>' +
           '<p class="pos">' + esc(p.positioning) + '</p>' +
-          '<span class="inc">What is included</span>' +
-          '<ul>' +
-            p.specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
-          '</ul>' +
-          '<div class="pkg-cta"><a class="tlink" href="/contact/">Enquire about ' + esc(p.name) + ' →</a></div>' +
+          '<button class="pkg-toggle" type="button" aria-expanded="false" aria-controls="' + pid + '">' +
+            '<span>What is included</span><span class="ico" aria-hidden="true"></span>' +
+          '</button>' +
+          '<div class="pkg-spec" id="' + pid + '" hidden>' +
+            '<ul>' + p.specs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+            '<div class="pkg-close-wrap">' +
+              '<button class="pkg-close" type="button">Close ' + esc(p.name) + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pkg-cta"><a class="tlink" href="/contact/">Enquire about ' + esc(p.name) + ' \u2192</a></div>' +
         '</article>';
     }).join('');
+
+    var isWide = function () {
+      return window.matchMedia && window.matchMedia('(min-width: 901px)').matches;
+    };
+
+    function setOpen(article, open) {
+      var btn   = $('.pkg-toggle', article);
+      var panel = $('.pkg-spec', article);
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+      article.classList.toggle('open', open);
+    }
+
+    pkgWrap.addEventListener('click', function (e) {
+      var closeBtn = e.target.closest('.pkg-close');
+      if (closeBtn) {
+        var art = closeBtn.closest('.pkg');
+        if (isWide()) {
+          // columns sit side by side, so they open and close together
+          $$('.pkg', pkgWrap).forEach(function (a) { setOpen(a, false); });
+        } else {
+          setOpen(art, false);
+        }
+        var top = art.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        return;
+      }
+
+      var t = e.target.closest('.pkg-toggle');
+      if (!t) return;
+      var article = t.closest('.pkg');
+      var willOpen = t.getAttribute('aria-expanded') !== 'true';
+
+      if (isWide()) {
+        // parallel columns: all four move as one
+        $$('.pkg', pkgWrap).forEach(function (a) { setOpen(a, willOpen); });
+      } else {
+        // stacked on a phone: one at a time
+        $$('.pkg', pkgWrap).forEach(function (a) { if (a !== article) setOpen(a, false); });
+        setOpen(article, willOpen);
+      }
+    });
+
+    // Crossing the breakpoint mid-session would leave a mixed state
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(min-width: 901px)');
+      var onChange = function () { $$('.pkg', pkgWrap).forEach(function (a) { setOpen(a, false); }); };
+      mq.addEventListener ? mq.addEventListener('change', onChange) : mq.addListener(onChange);
+    }
   }
 
   /* ---------- Cards ---------- */
@@ -254,7 +312,7 @@
       openModal(
         '<button class="modal-x" type="button" aria-label="Close">✕</button>' +
         '<div class="modal-hd">' +
-          '<span class="eyebrow on-dark">' + esc(p.status) + (p.location ? ' — ' + esc(p.location) : '') + '</span>' +
+          '<span class="eyebrow on-dark">' + esc(p.status) + (p.location ? ' · ' + esc(p.location) : '') + '</span>' +
           '<h2>' + esc(p.name) + '</h2>' +
           (p.summary ? '<p>' + esc(p.summary) + '</p>' : '') +
         '</div>' +
@@ -283,7 +341,7 @@
       openModal(
         '<button class="modal-x" type="button" aria-label="Close">✕</button>' +
         '<div class="modal-hd">' +
-          '<span class="eyebrow on-dark">' + esc(d.space) + ' — ' + esc(d.status) + '</span>' +
+          '<span class="eyebrow on-dark">' + esc(d.space) + ' · ' + esc(d.status) + '</span>' +
           '<h2>' + esc(d.title) + '</h2>' +
           (d.description ? '<p>' + esc(d.description) + '</p>' : '') +
         '</div>' +
@@ -432,7 +490,7 @@
       e.preventDefault();
       if (statusBox) statusBox.className = 'f-status';
 
-      // Honeypot — bots fill this, humans never see it
+      // Honeypot: bots fill this, humans never see it
       if (form.querySelector('[name="company"]').value) return;
 
       if (!validate()) {

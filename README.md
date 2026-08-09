@@ -1,4 +1,4 @@
-# Open Homes — openhomes.co.in
+# Open Homes: openhomes.co.in
 
 Static site. No build step. Hosted on GitHub Pages, custom domain via `CNAME`.
 
@@ -34,12 +34,12 @@ Leave `instagram`, `pinterest` or `linkedin` as `""` and that link disappears fr
 
 `assets/js/data.js` → the `PACKAGES` block.
 
-- `price` — the headline figure, e.g. `"₹2,000 – 3,000"`
-- `basis` — what the figure is per, e.g. `"per sq. ft. of carpet area"`
-- `positioning` — the one-line description
-- `specs` — the list that opens when someone clicks "Specification"
-- `featured: true` — makes that package the dark highlighted one (only set it on one)
-- `active: false` — hides a package without deleting it
+- `price`: the headline figure, e.g. `"₹2,000 – 3,000"`
+- `basis`: what the figure is per, e.g. `"per sq. ft. of carpet area"`
+- `positioning`: the one-line description
+- `specs`: the list that opens when someone clicks "Specification"
+- `featured: true`: makes that package the dark highlighted one (only set it on one)
+- `active: false`: hides a package without deleting it
 
 ---
 
@@ -66,7 +66,7 @@ Leave `instagram`, `pinterest` or `linkedin` as `""` and that link disappears fr
   brief: "What the homeowner asked for.",
   challenge: "What made it difficult.",
   design:    ["Merged balcony into living", "Reworked kitchen axis"],
-  sourcing:  ["Sanitaryware — Dubai", "Lighting — Europe", "Joinery — India"],
+  sourcing:  ["Sanitaryware: Dubai", "Lighting: Europe", "Joinery: India"],
   execution: ["Custom balustrade fabrication", "False ceiling in three levels"],
   tags: ["Villa", "Luxury"]
 }
@@ -89,10 +89,9 @@ Same file, `DESIGNS` block. Same rules. `status` is `"Reference"`, `"Concept"` o
 `assets/js/data.js` → the `SHOWCASE` block.
 
 Each slide has an `image` and a `caption`. To swap a photo without touching any code,
-**save your photo over the existing file, keeping the same filename** —
-e.g. replace `assets/img/showcase-1.jpg` with your own `showcase-1.jpg`.
+**save your photo over the existing file, keeping the same filename**: e.g. replace `assets/img/showcase-1.jpg` with your own `showcase-1.jpg`.
 
-**Any shape works** — portrait, landscape or square. The whole photo is always shown, padded to fit. Keep the longest edge around **1500 px** and the file under **250 KB**. Landscape photos fill the frame best.
+**Any shape works**: portrait, landscape or square. The whole photo is always shown, padded to fit. Keep the longest edge around **1500 px** and the file under **250 KB**. Landscape photos fill the frame best.
 
 To add a fourth slide, copy one block and point `image` at a new file.
 
@@ -119,12 +118,12 @@ then set `image: "/assets/img/project-your-slug.jpg"`.
 
 ## Add photos
 
-1. Resize first — go to **squoosh.app**, set width to **1600px**, export as **WebP**, keep under 250 KB
+1. Resize first: go to **squoosh.app**, set width to **1600px**, export as **WebP**, keep under 250 KB
 2. Save into `assets/img/`
 3. Reference it in `data.js` as `"/assets/img/your-file.webp"`
-4. Always fill in `imageAlt` — it matters for accessibility and search
+4. Always fill in `imageAlt`: it matters for accessibility and search
 
-Cards look best at a 16:11 ratio. If no image is set, a neutral placeholder shows instead — nothing breaks.
+Cards look best at a 16:11 ratio. If no image is set, a neutral placeholder shows instead: nothing breaks.
 
 ---
 
@@ -132,7 +131,7 @@ Cards look best at a 16:11 ratio. If no image is set, a neutral placeholder show
 
 See `docs/form-setup.md`. Once deployed, paste the web app URL into `SITE.formEndpoint` in `data.js`.
 
-Until that's done, the form shows a clear message asking people to call or WhatsApp instead — it never silently discards a submission.
+Until that's done, the form shows a clear message asking people to call or WhatsApp instead: it never silently discards a submission.
 
 ---
 
@@ -144,13 +143,13 @@ Until that's done, the form shows a clear message asking people to call or Whats
 /work/                index.html          Our Work
 /design-library/      index.html          Design Library
 /contact/             index.html          Contact Us
-/assets/css/          style.css           All styling — design tokens at the top
+/assets/css/          style.css           All styling: design tokens at the top
 /assets/js/           data.js             ← ALL CONTENT LIVES HERE
                       site.js             Behaviour. Don't edit unless you need to.
 /assets/img/                              Photographs
 /docs/                form-backend.gs     Google Apps Script for the form
                       form-setup.md       Step-by-step form setup
-about.html, work.html, contact.html       Redirects from the old site — do not delete
+about.html, work.html, contact.html       Redirects from the old site: do not delete
 404.html, robots.txt, sitemap.xml, CNAME, .nojekyll
 ```
 
@@ -162,5 +161,5 @@ about.html, work.html, contact.html       Redirects from the old site — do not
 - [ ] Instagram / Pinterest / LinkedIn URLs
 - [ ] Project photographs and founder portraits
 - [ ] Real area figures and completion dates for projects
-- [ ] `assets/img/og.jpg` — 1200×630 social sharing image
+- [ ] `assets/img/og.jpg`: 1200×630 social sharing image
 - [ ] Confirm the per-sq-ft pricing basis wording on the homepage matches how you actually quote

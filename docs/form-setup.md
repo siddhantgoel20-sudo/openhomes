@@ -7,9 +7,9 @@ About 10 minutes, one time.
 ## 1. Create the sheet
 
 1. Go to **sheets.google.com** → **Blank spreadsheet**
-2. Name it `Open Homes — Enquiries`
+2. Name it `Open Homes: Enquiries`
 
-That's all — the script creates the tab and headers itself on the first submission.
+That's all: the script creates the tab and headers itself on the first submission.
 
 ---
 
@@ -63,8 +63,8 @@ Commit and push. Done.
 
 1. Go to `openhomes.co.in/contact/`
 2. Fill the form with your own details and send
-3. Check the sheet — a row should appear within a few seconds
-4. Attach a small PDF and send again — a Drive link should appear in the **Floor plan** column
+3. Check the sheet: a row should appear within a few seconds
+4. Attach a small PDF and send again: a Drive link should appear in the **Floor plan** column
 
 ---
 
@@ -81,13 +81,13 @@ Commit and push. Done.
 | Preferred contact, Message | how to reach them, and what they said |
 | Submitted from | which page they enquired from |
 
-Floor plans land in a Drive folder called **Open Homes — Floor Plans**.
+Floor plans land in a Drive folder called **Open Homes: Floor Plans**.
 
 ---
 
 ## If you change the script later
 
-Editing the code isn't enough — you must redeploy:
+Editing the code isn't enough: you must redeploy:
 
 **Deploy → Manage deployments → pencil icon → Version: New version → Deploy**
 
@@ -100,16 +100,16 @@ The URL stays the same, so you don't need to touch the website.
 **Nothing arrives in the sheet**
 - Check "Who has access" is `Anyone`, not `Anyone with Google account`
 - Confirm the URL in `data.js` ends in `/exec`, not `/dev`
-- Open the Web app URL directly in a browser — it should return `{"ok":true,...}`
+- Open the Web app URL directly in a browser: it should return `{"ok":true,...}`
 
 **Form says "not connected yet"**
 - `formEndpoint` in `data.js` is still empty, or the change wasn't pushed
 
 **Phone numbers lose their leading zero or plus sign**
-- Already handled — the script stores phone as text
+- Already handled: the script stores phone as text
 
 ---
 
 ## A note on spam
 
-The form has a hidden honeypot field that bots fill and humans never see; those submissions are dropped silently. If you ever start getting spam volume, the next step is Cloudflare Turnstile — tell me and I'll wire it in.
+The form has a hidden honeypot field that bots fill and humans never see; those submissions are dropped silently. If you ever start getting spam volume, the next step is Cloudflare Turnstile: tell me and I'll wire it in.
