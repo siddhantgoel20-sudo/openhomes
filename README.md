@@ -43,9 +43,9 @@ Leave `instagram`, `pinterest` or `linkedin` as `""` and that link disappears fr
 
 ---
 
-## Add a project
+## Add a piece of work
 
-`assets/js/data.js` → the `PROJECTS` block. Copy one entry from `{` to `}`, paste it below, edit the values.
+`assets/js/data.js` → the `WORKS` block. Each entry is ONE room, wall, deck or kitchen, not a whole project. Copy one entry from `{` to `}`, paste it below, edit the values.
 
 ```js
 {
@@ -104,8 +104,8 @@ over the file of the same name in `assets/img/` and it appears automatically.
 
 | File | Size | Where it shows |
 |---|---|---|
-| `showcase-1/2/3.jpg` | any shape, ~1500px long edge | Homepage hero carousel |
-| `project-{slug}.jpg` | 1600 × 1100 | Project cards |
+| `showcase-1/2/3/4.jpg` | any shape, ~1500px long edge | Homepage hero carousel (in number order) |
+| `work-{slug}.jpg` | 1400 × 1050 (4:3) | Our Work cards |
 | `design-{slug}.jpg` | 1600 × 1100 | Design Library cards |
 | `founder-gaurav.jpg` | 800 × 1000 | About page |
 | `founder-siddhant.jpg` | 800 × 1000 | About page |

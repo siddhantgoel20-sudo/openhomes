@@ -167,7 +167,7 @@
   }
   function cardImg(item, label) {
     if (item.image) {
-      return '<div class="card-img"><img src="' + esc(item.image) + '" alt="' + esc(item.imageAlt || item.name || item.title) + '" loading="lazy" decoding="async"></div>';
+      return '<div class="card-img"><img src="' + esc(item.image) + '" alt="' + esc(item.imageAlt || item.title || item.name) + '" loading="lazy" decoding="async"></div>';
     }
     return '<div class="card-img">' + placeholder(label) + '</div>';
   }
@@ -175,20 +175,18 @@
     return v ? '<li><span>' + esc(k) + '</span><b>' + esc(v) + '</b></li>' : '';
   }
 
-  function projectCard(p) {
+  function workCard(w) {
     return '' +
-      '<button class="card rv" type="button" data-open-project="' + esc(p.slug) + '">' +
-        cardImg(p, 'Photography to follow') +
+      '<button class="card rv" type="button" data-open-work="' + esc(w.slug) + '">' +
+        cardImg(w, 'Photography to follow') +
         '<div class="card-body">' +
-          '<span class="status" data-s="' + esc(p.status) + '">' + esc(p.status) + '</span>' +
-          '<h3>' + esc(p.name) + '</h3>' +
-          (p.summary ? '<p class="sum">' + esc(p.summary) + '</p>' : '') +
+          '<span class="status" data-s="' + esc(w.status) + '">' + esc(w.status) + '</span>' +
+          '<h3>' + esc(w.title) + '</h3>' +
+          (w.summary ? '<p class="sum">' + esc(w.summary) + '</p>' : '') +
           '<ul class="meta">' +
-            metaRow('Location', p.location) +
-            metaRow('Type', p.type) +
-            metaRow('Area', p.area) +
-            metaRow('Package', p.package) +
-            metaRow('Scope', p.scope) +
+            metaRow('Space', w.space) +
+            metaRow('Home', w.homeType) +
+            metaRow('Location', w.location) +
           '</ul>' +
         '</div>' +
       '</button>';
@@ -220,19 +218,19 @@
     observeReveals(host);
   }
 
-  var emptyProjects = '<div class="empty"><h3>Project stories are being prepared</h3>' +
-    '<p>We are photographing and writing up recently completed homes. In the meantime we are happy to walk you through the work directly.</p>' +
+  var emptyWorks = '<div class="empty"><h3>Work is being photographed</h3>' +
+    '<p>We are photographing recently completed rooms. In the meantime we are happy to walk you through the work directly.</p>' +
     '<a class="btn" href="/contact/">Contact us</a></div>';
 
   var emptyDesigns = '<div class="empty"><h3>The library is being built</h3>' +
     '<p>We are adding design ideas across living rooms, kitchens, wardrobes and bathrooms. Tell us what you have in mind and we will send references.</p>' +
     '<a class="btn" href="/contact/">Contact us</a></div>';
 
-  var activeProjects = (typeof PROJECTS !== 'undefined' ? PROJECTS : []).filter(function (p) { return p.active; });
-  var activeDesigns  = (typeof DESIGNS  !== 'undefined' ? DESIGNS  : []).filter(function (d) { return d.active; });
+  var activeWorks   = (typeof WORKS   !== 'undefined' ? WORKS   : []).filter(function (w) { return w.active; });
+  var activeDesigns = (typeof DESIGNS !== 'undefined' ? DESIGNS : []).filter(function (d) { return d.active; });
 
-  renderInto('[data-projects-featured]', activeProjects.filter(function (p) { return p.featured; }).slice(0, 3), projectCard, emptyProjects);
-  renderInto('[data-projects-all]', activeProjects, projectCard, emptyProjects);
+  renderInto('[data-works-featured]', activeWorks.filter(function (w) { return w.featured; }).slice(0, 3), workCard, emptyWorks);
+  renderInto('[data-works-all]', activeWorks, workCard, emptyWorks);
   renderInto('[data-designs-all]', activeDesigns, designCard, emptyDesigns);
 
   /* ---------- Filters ---------- */
@@ -257,8 +255,8 @@
     });
   }
 
-  buildFilters('[data-project-filters]', '[data-projects-all]', activeProjects,
-    function (p) { return (p.tags || []).concat([p.type, p.package]).filter(Boolean); }, projectCard);
+  buildFilters('[data-work-filters]', '[data-works-all]', activeWorks,
+    function (w) { return [w.space, w.homeType].filter(Boolean); }, workCard);
 
   buildFilters('[data-design-filters]', '[data-designs-all]', activeDesigns,
     function (d) { return [d.space, d.style].filter(Boolean); }, designCard);
@@ -305,29 +303,26 @@
   }
 
   document.addEventListener('click', function (e) {
-    var pb = e.target.closest('[data-open-project]');
+    var pb = e.target.closest('[data-open-work]');
     if (pb) {
-      var p = activeProjects.filter(function (x) { return x.slug === pb.getAttribute('data-open-project'); })[0];
-      if (!p) return;
+      var w = activeWorks.filter(function (x) { return x.slug === pb.getAttribute('data-open-work'); })[0];
+      if (!w) return;
       openModal(
-        '<button class="modal-x" type="button" aria-label="Close">✕</button>' +
+        '<button class="modal-x" type="button" aria-label="Close">\u2715</button>' +
+        (w.image ? '<div class="modal-img"><img src="' + esc(w.image) + '" alt="' + esc(w.imageAlt || w.title) + '"></div>' : '') +
         '<div class="modal-hd">' +
-          '<span class="eyebrow on-dark">' + esc(p.status) + (p.location ? ' · ' + esc(p.location) : '') + '</span>' +
-          '<h2>' + esc(p.name) + '</h2>' +
-          (p.summary ? '<p>' + esc(p.summary) + '</p>' : '') +
+          '<span class="eyebrow on-dark">' + esc(w.space) + (w.homeType ? ' \u00b7 ' + esc(w.homeType) : '') + '</span>' +
+          '<h2>' + esc(w.title) + '</h2>' +
+          (w.summary ? '<p>' + esc(w.summary) + '</p>' : '') +
         '</div>' +
         '<div class="modal-bd">' +
-          block('Project facts', factsList([
-            ['Location', p.location], ['Property type', p.type], ['Area', p.area],
-            ['Package', p.package], ['Scope', p.scope], ['Status', p.status]
+          block('What was done', (w.details && w.details.length)
+            ? '<ul class="mlist">' + w.details.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+          block('Details', factsList([
+            ['Space', w.space], ['Home type', w.homeType],
+            ['Location', w.location], ['Status', w.status]
           ])) +
-          block('The brief', p.brief ? '<p>' + esc(p.brief) + '</p>' : '') +
-          block('The challenge', p.challenge ? '<p>' + esc(p.challenge) + '</p>' : '') +
-          block('Design decisions', chips(p.design)) +
-          block('Sourcing', chips(p.sourcing)) +
-          block('Execution', chips(p.execution)) +
-          block('Distinctive detail', p.highlight ? '<p>' + esc(p.highlight) + '</p>' : '') +
-          '<div class="mblock"><a class="btn" href="/contact/">Discuss a home like this</a></div>' +
+          '<div class="mblock"><a class="btn" href="/contact/">Discuss work like this</a></div>' +
         '</div>'
       );
       return;

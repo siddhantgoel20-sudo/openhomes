@@ -55,16 +55,21 @@ const SITE = {
 const SHOWCASE = [
   {
     image:   "/assets/img/showcase-1.jpg",
+    caption: "Double-height villa design and execution",
+    alt:     "Double-height villa entrance with mezzanine gallery and chandelier"
+  },
+  {
+    image:   "/assets/img/showcase-2.jpg",
     caption: "Rooftop party deck, executed at 50% of supplier-quoted cost",
     alt:     "Rooftop party deck with glass pergola and jacuzzi"
   },
   {
-    image:   "/assets/img/showcase-2.jpg",
+    image:   "/assets/img/showcase-3.jpg",
     caption: "Fully automated high-end bathroom fittings, imported from Dubai",
     alt:     "Marble bathroom with imported automated fittings and whirlpool bath"
   },
   {
-    image:   "/assets/img/showcase-3.jpg",
+    image:   "/assets/img/showcase-4.jpg",
     caption: "Elevator installed in a G+2 villa, opening onto the roof",
     alt:     "Glass capsule elevator rising through a slatted timber ceiling"
   }
@@ -165,59 +170,122 @@ const PACKAGES = [
 ];
 
 /* ---------------------------------------------------------
-   3. PROJECTS
+   3. OUR WORK
    ---------------------------------------------------------
-   ⚠️ IMPORTANT: only add homes you have actually worked on.
-   Set  status  to one of: "Completed" | "In progress" | "Concept"
-   Set  image   to "" until you have a real photograph.
+   Each entry is ONE piece of executed work: a room, a wall,
+   a deck, a kitchen. Not a whole project.
 
-   To add a project, copy one block from { to }, paste it below,
-   and edit the values.
+   Only add work you have actually completed.
+   status: "Completed" | "In progress"
+
+   To add a piece of work, copy one block from { to }, paste it
+   below, and edit the values. Name the photo work-{slug}.jpg
+   and drop it into /assets/img/.
    --------------------------------------------------------- */
-const PROJECTS = [
+const WORKS = [
   {
     active: true,
     featured: true,
-    slug: "villa-g2",
-    name: "Family Villa, G+2",
+    slug: "double-height-living",
+    title: "Double-height living space",
+    space: "Living room",
+    homeType: "Villa",
     location: "Ghaziabad",
-    type: "Villa",
-    area: "",                     // e.g. "4,200 sq. ft."
-    package: "Luxury",
-    scope: "Full home interiors",
     status: "Completed",
-    image: "/assets/img/project-villa-g2.jpg",
-    imageAlt: "Family villa, Ghaziabad",
-    highlight: "Premium bathroom fittings and lighting imported directly from Dubai.",
-    summary: "The family's own villa, the project where the Open Homes way of working was first built and tested end to end.",
-    brief: "",
-    challenge: "",
-    design: [],                   // e.g. ["Double-height living volume", "Reworked staircase"]
-    sourcing: [],                 // e.g. ["Sanitaryware: Dubai", "Lighting: Europe"]
-    execution: [],
-    tags: ["Villa", "Luxury"]
+    image: "/assets/img/work-double-height-living.jpg",
+    imageAlt: "Double-height living room in ivory and gold, with full-height drapery and crystal chandelier",
+    summary: "A double-height living volume designed in ivory and gold, built around the full height of the room rather than fighting it.",
+    details: [
+      "Double-height volume retained and emphasised",
+      "Floor-to-ceiling drapery on a concealed track",
+      "Layered cove ceiling with recessed and linear lighting",
+      "Crystal drop chandelier scaled to the full height",
+      "Marble-effect wall panelling with brass inlay",
+      "Framed feature artwork at mezzanine level"
+    ]
   },
   {
     active: true,
     featured: true,
-    slug: "apartment-3bhk",
-    name: "3BHK Apartment",
+    slug: "bar-lounge",
+    title: "Bar and mezzanine lounge",
+    space: "Bar",
+    homeType: "Villa",
     location: "Ghaziabad",
-    type: "Apartment",
-    area: "",
-    package: "Premium",
-    scope: "Full home interiors",
     status: "Completed",
-    image: "/assets/img/project-apartment-3bhk.jpg",
-    imageAlt: "3BHK apartment, Ghaziabad",
-    highlight: "Reference images from Pinterest translated into buildable joinery detail.",
-    summary: "A family apartment reworked for light and flow, with custom joinery replacing the standard modular look.",
-    brief: "",
-    challenge: "",
-    design: [],
-    sourcing: [],
-    execution: [],
-    tags: ["Apartment", "Premium"]
+    image: "/assets/img/work-bar-lounge.jpg",
+    imageAlt: "Backlit wooden bar unit with lounge seating on a wooden floor",
+    summary: "A bar and lounge set on a wooden deck floor, overlooking the double-height living space below.",
+    details: [
+      "Full-height backlit bar unit in dark wood",
+      "Engineered wood flooring laid as a raised deck",
+      "Glass balustrade overlooking the living volume",
+      "Live-edge resin table top",
+      "Woven lounge seating around a low centre table",
+      "Cove and linear ceiling lighting"
+    ]
+  },
+  {
+    active: true,
+    featured: true,
+    slug: "party-deck",
+    title: "Open-air party deck",
+    space: "Terrace",
+    homeType: "Villa",
+    location: "Ghaziabad",
+    status: "Completed",
+    image: "/assets/img/work-party-deck.jpg",
+    imageAlt: "Rooftop deck with glass enclosure, jacuzzi and terrace garden",
+    summary: "A rooftop deck with wooden flooring, a working jacuzzi and a planted terrace garden, enclosed in glass.",
+    details: [
+      "Wooden deck flooring to the enclosed area",
+      "Working jacuzzi, plumbed and powered",
+      "Glass enclosure with sliding access",
+      "Steel pergola over the deck",
+      "Terrace garden with planters and climbers",
+      "Executed at 50% of supplier-quoted cost"
+    ]
+  },
+  {
+    active: true,
+    featured: false,
+    slug: "kitchen-3bhk",
+    title: "Kitchen reworked to an open format",
+    space: "Kitchen",
+    homeType: "3BHK apartment",
+    location: "Ghaziabad",
+    status: "Completed",
+    image: "/assets/img/work-kitchen-3bhk.jpg",
+    imageAlt: "Compact kitchen with maroon and white high-gloss shutters and a granite counter",
+    summary: "A compact kitchen in a 3BHK, replanned into an open format that freed up wall space for a full-height refrigerator.",
+    details: [
+      "Layout replanned to an open format",
+      "Wall run reworked to take a full-height refrigerator",
+      "Maroon and white high-gloss shutters",
+      "Granite counter with an undermount sink",
+      "Peninsula counter added for prep and serving",
+      "False ceiling with recessed and linear lighting"
+    ]
+  },
+  {
+    active: true,
+    featured: false,
+    slug: "hall-3bhk",
+    title: "Hall and dining for a 3BHK",
+    space: "Living room",
+    homeType: "3BHK apartment",
+    location: "Ghaziabad",
+    status: "Completed",
+    image: "/assets/img/work-hall-3bhk.jpg",
+    imageAlt: "Living and dining area with a layered false ceiling and wooden television panelling",
+    summary: "A combined hall and dining area finished with wooden joinery, a designed false ceiling and coordinated lighting.",
+    details: [
+      "Layered POP false ceiling across hall and dining",
+      "Wooden television panelling and storage",
+      "Recessed spots with a central chandelier",
+      "Textured wall finish",
+      "Hall and dining zoned as one connected space"
+    ]
   }
 ];
 
@@ -244,7 +312,7 @@ const DESIGNS = [
     imageAlt: "Fluted panel living wall",
     description: "A full-height fluted panel behind the television, with a recessed lighting channel that washes the texture at night.",
     adaptable: ["Panel width and depth", "Veneer or paint finish", "Integrated storage or open shelving"],
-    relatedProject: "apartment-3bhk"
+    relatedProject: "hall-3bhk"
   },
   {
     active: true,
