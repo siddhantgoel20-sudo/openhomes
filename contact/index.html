@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://openhomes.co.in/contact/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=6d608118">
+<link rel="stylesheet" href="/assets/css/style.css?v=0e4c87b9">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"Home","item":"https://openhomes.co.in/"},
@@ -200,11 +200,16 @@
           </select>
         </div>
 
+        <!-- Bot trap. Named so browser autofill cannot recognise it:
+             a field called "company" gets autofilled by Chrome, which
+             silently flagged real people as bots. -->
         <div class="hp" aria-hidden="true">
-          <label for="f-company">Company</label>
-          <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          <label for="oh-xf">Leave this field empty</label>
+          <input id="oh-xf" name="oh_xf" type="text" tabindex="-1"
+                 autocomplete="off" data-lpignore="true" data-1p-ignore>
         </div>
 
+        <div class="f-status" id="formStatusBottom" role="alert" aria-live="polite"></div>
         <button class="btn f-submit" type="submit">Send enquiry</button>
         <p class="f-note">We reply within one working day. Your details are used only to respond to this enquiry.</p>
       </form>
@@ -244,6 +249,6 @@
 </footer>
 
 <script src="/assets/js/data.js?v=9a0a8fe7"></script>
-<script src="/assets/js/site.js?v=e1324f93"></script>
+<script src="/assets/js/site.js?v=0f0e2375"></script>
 </body>
 </html>

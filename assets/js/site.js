@@ -375,20 +375,50 @@
   /* ---------- Contact form ---------- */
   var form = $('#enquiry');
   if (form) {
+    // Password managers and autofill can populate hidden inputs.
+    // Clear the trap shortly after load so a real person is never blocked.
+    var hpField = form.querySelector('[name="oh_xf"]');
+    if (hpField) {
+      setTimeout(function () { hpField.value = ''; }, 800);
+      ['input', 'change'].forEach(function (evt) {
+        form.addEventListener(evt, function (e) {
+          if (e.target !== hpField) hpField.value = '';
+        });
+      });
+    }
+
     var statusBox = $('#formStatus');
     var doneBox   = $('#formDone');
 
+    var statusBoxes = [statusBox, $('#formStatusBottom')].filter(Boolean);
+
     function showStatus(kind, html) {
-      if (!statusBox) return;
-      statusBox.className = 'f-status ' + kind + ' show';
-      statusBox.innerHTML = html;
-      // The form is long; the status sits above it. Bring it into view
-      // or the user sees nothing happen.
-      try {
-        statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } catch (e) {
-        statusBox.scrollIntoView();
-      }
+      statusBoxes.forEach(function (b) {
+        b.className = 'f-status ' + kind + ' show';
+        b.innerHTML = html;
+      });
+      // One box sits above the form, one right by the button, so the
+      // message is visible wherever the person is looking.
+      var near = $('#formStatusBottom') || statusBox;
+      if (!near) return;
+      try { near.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (e) { near.scrollIntoView(); }
+    }
+
+    function clearStatus() {
+      statusBoxes.forEach(function (b) { b.className = 'f-status'; b.innerHTML = ''; });
+    }
+
+    // Fallback that still captures the lead if the endpoint is unreachable
+    function waFallback(payload) {
+      if (typeof SITE === 'undefined' || !SITE.whatsapp) return '';
+      var lines = ['Hi Open Homes, the website form did not send. My details:'];
+      [['Name','name'],['Phone','phone'],['Email','email'],['Location','location'],
+       ['Property','propertyType'],['Area','area'],['Budget','budget'],
+       ['Package','package'],['Message','message']].forEach(function (pair) {
+        if (payload[pair[1]]) lines.push(pair[0] + ': ' + payload[pair[1]]);
+      });
+      return 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
     }
 
     function setError(group, on, text) {
@@ -432,10 +462,31 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (statusBox) statusBox.className = 'f-status';
+      try {
+        handleSubmit();
+      } catch (err) {
+        // Nothing should reach here, but a silent failure is the worst outcome
+        var b = form.querySelector('.f-submit');
+        if (b) { b.disabled = false; b.textContent = 'Send enquiry'; }
+        showStatus('err',
+          'Something went wrong on this page. Please WhatsApp us on ' +
+          '<a href="https://wa.me/' + esc(SITE.whatsapp) + '" target="_blank" rel="noopener">' + esc(SITE.phone) + '</a>' +
+          ' and we will pick it up from there.' +
+          (err && err.message ? '<br><span style="font-size:.8em;opacity:.7">(' + esc(err.message) + ')</span>' : ''));
+        if (window.console) console.error('Open Homes form error:', err);
+      }
+    });
 
-      // Honeypot: bots fill this, humans never see it
-      if (form.querySelector('[name="company"]').value) return;
+    function handleSubmit() {
+      clearStatus();
+
+      // Bot trap. Only a script fills this; browsers cannot autofill it
+      // because the field name matches nothing they recognise.
+      var hp = form.querySelector('[name="oh_xf"]');
+      if (hp && hp.value) {
+        if (window.console) console.warn('Open Homes: submission blocked by bot trap.');
+        return;
+      }
 
       if (!validate()) {
         showStatus('err', 'Please correct the highlighted fields and send again.');
@@ -451,7 +502,7 @@
 
       var fd = new FormData(form);
       var payload = {};
-      fd.forEach(function (v, k) { if (k !== 'floorplan' && k !== 'company') payload[k] = v; });
+      fd.forEach(function (v, k) { if (k !== 'floorplan' && k !== 'oh_xf') payload[k] = v; });
       payload.submittedAt = new Date().toISOString();
       payload.page = window.location.href;
 
@@ -483,11 +534,14 @@
       }).catch(function (err) {
         btn.disabled = false;
         btn.textContent = label;
-        showStatus('err', err && err.message === 'no-endpoint'
-          ? 'The enquiry form is not connected yet. Please call or WhatsApp us on <a href="tel:' + esc(SITE.phoneLink) + '">' + esc(SITE.phone) + '</a>.'
-          : 'We could not send that. Please try again, or WhatsApp us on <a href="https://wa.me/' + esc(SITE.whatsapp) + '">' + esc(SITE.phone) + '</a>.');
+        var wa = waFallback(payload);
+        showStatus('err',
+          'We could not send that from the website. ' +
+          (wa ? '<a href="' + wa + '" target="_blank" rel="noopener">Tap here to send it on WhatsApp instead</a>, or call ' : 'Please call or WhatsApp us on ') +
+          '<a href="tel:' + esc(SITE.phoneLink) + '">' + esc(SITE.phone) + '</a>.' +
+          (err && err.message ? '<br><span style="font-size:.8em;opacity:.7">(' + esc(err.message) + ')</span>' : ''));
       });
-    });
+    }
   }
 
   /* ---------- Floating WhatsApp button ----------

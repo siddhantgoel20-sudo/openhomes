@@ -588,6 +588,7 @@ main{padding-top:var(--hdr-h)}
   margin-bottom:20px;scroll-margin-top:90px;
 }
 .f-status a{color:inherit;font-weight:600;text-decoration:underline}
+#formStatusBottom{margin-bottom:14px;margin-top:4px}
 .f-status.show{display:block}
 .f-status.ok{background:var(--olive-tint);border:1px solid var(--olive);color:var(--olive-deep)}
 .f-status.err{background:#F7E9E5;border:1px solid #C97A65;color:#8A3826}
