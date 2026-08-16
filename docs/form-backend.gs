@@ -1,13 +1,13 @@
 /**
- * OPEN HOMES — Enquiry form backend
- * Paste this into Google Apps Script (Extensions → Apps Script) on your enquiry sheet.
+ * OPEN HOMES: Enquiry form backend
+ * Paste this into Google Apps Script (Extensions > Apps Script) on your enquiry sheet.
  * Setup instructions: docs/form-setup.md
  */
 
 // ── SETTINGS ────────────────────────────────────────────────
 var SHEET_NAME   = 'Enquiries';
-var NOTIFY_EMAIL = '';   // e.g. 'hello@openhomes.co.in' — leave '' for no email alert
-var DRIVE_FOLDER = 'Open Homes — Floor Plans';
+var NOTIFY_EMAIL = 'hello@openhomes.co.in';   // set to '' to turn off email alerts
+var DRIVE_FOLDER = 'Open Homes Floor Plans';
 // ────────────────────────────────────────────────────────────
 
 var COLUMNS = [
@@ -105,25 +105,25 @@ function saveFile_(base64, name, type, who) {
 
 function notify_(d, fileUrl) {
   var lines = [
-    'Name: '     + (d.name || '—'),
-    'Phone: '    + (d.phone || '—'),
-    'Email: '    + (d.email || '—'),
-    'Location: ' + (d.location || '—'),
-    'Property: ' + (d.propertyType || '—') + '  ·  Area: ' + (d.area || '—'),
-    'Nature: '   + (d.nature || '—'),
-    'Start: '    + (d.startDate || '—'),
-    'Budget: '   + (d.budget || '—'),
-    'Package: '  + (d.package || '—'),
-    'Prefers: '  + (d.contactPreference || '—'),
-    'Reference: '+ (d.referenceUrl || '—'),
-    'Floor plan: ' + (fileUrl || '—'),
+    'Name: '     + (d.name || '-'),
+    'Phone: '    + (d.phone || '-'),
+    'Email: '    + (d.email || '-'),
+    'Location: ' + (d.location || '-'),
+    'Property: ' + (d.propertyType || '-') + '  |  Area: ' + (d.area || '-'),
+    'Nature: '   + (d.nature || '-'),
+    'Start: '    + (d.startDate || '-'),
+    'Budget: '   + (d.budget || '-'),
+    'Package: '  + (d.package || '-'),
+    'Prefers: '  + (d.contactPreference || '-'),
+    'Reference: '+ (d.referenceUrl || '-'),
+    'Floor plan: ' + (fileUrl || '-'),
     '',
     'Message:',
-    d.message || '—'
+    d.message || '-'
   ];
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
-    subject: 'New enquiry — ' + (d.name || 'Website') + (d.propertyType ? ' (' + d.propertyType + ')' : ''),
+    subject: 'New enquiry: ' + (d.name || 'Website') + (d.propertyType ? ' (' + d.propertyType + ')' : ''),
     body: lines.join('\n'),
     replyTo: d.email || undefined
   });

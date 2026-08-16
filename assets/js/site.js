@@ -47,7 +47,8 @@
         var href = el.getAttribute('data-href');
         if (href === 'tel')   el.href = 'tel:' + SITE.phoneLink;
         if (href === 'mail')  el.href = 'mailto:' + SITE.email;
-        if (href === 'wa')    el.href = 'https://wa.me/' + SITE.whatsapp;
+        if (href === 'wa')    el.href = 'https://wa.me/' + SITE.whatsapp +
+                                (SITE.whatsappMessage ? '?text=' + encodeURIComponent(SITE.whatsappMessage) : '');
         if (href === 'raw')   el.href = v;
       }
       if (!el.hasAttribute('data-href-only')) el.textContent = v;
@@ -237,12 +238,14 @@
     $('.modal-content', modal).innerHTML = html;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
     var x = $('.modal-x', modal); if (x) x.focus();
   }
   function closeModal() {
     if (!modal) return;
     modal.classList.remove('open');
     document.body.style.overflow = '';
+    document.body.classList.remove('modal-open');
     if (lastFocus) lastFocus.focus();
   }
   if (modal) {
@@ -375,6 +378,19 @@
     var statusBox = $('#formStatus');
     var doneBox   = $('#formDone');
 
+    function showStatus(kind, html) {
+      if (!statusBox) return;
+      statusBox.className = 'f-status ' + kind + ' show';
+      statusBox.innerHTML = html;
+      // The form is long; the status sits above it. Bring it into view
+      // or the user sees nothing happen.
+      try {
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {
+        statusBox.scrollIntoView();
+      }
+    }
+
     function setError(group, on, text) {
       group.classList.toggle('bad', on);
       var input = group.querySelector('input,select,textarea');
@@ -422,12 +438,9 @@
       if (form.querySelector('[name="company"]').value) return;
 
       if (!validate()) {
-        if (statusBox) {
-          statusBox.className = 'f-status err show';
-          statusBox.textContent = 'Please correct the highlighted fields and send again.';
-        }
+        showStatus('err', 'Please correct the highlighted fields and send again.');
         var bad = form.querySelector('.f-g.bad input, .f-g.bad select, .f-g.bad textarea');
-        if (bad) bad.focus();
+        if (bad) { bad.focus(); bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         return;
       }
 
@@ -470,15 +483,40 @@
       }).catch(function (err) {
         btn.disabled = false;
         btn.textContent = label;
-        if (statusBox) {
-          statusBox.className = 'f-status err show';
-          statusBox.innerHTML = err && err.message === 'no-endpoint'
-            ? 'The enquiry form is not connected yet. Please call or WhatsApp us on <a href="tel:' + esc(SITE.phoneLink) + '">' + esc(SITE.phone) + '</a>.'
-            : 'We could not send that. Please try again, or WhatsApp us on <a href="https://wa.me/' + esc(SITE.whatsapp) + '">' + esc(SITE.phone) + '</a>.';
-        }
+        showStatus('err', err && err.message === 'no-endpoint'
+          ? 'The enquiry form is not connected yet. Please call or WhatsApp us on <a href="tel:' + esc(SITE.phoneLink) + '">' + esc(SITE.phone) + '</a>.'
+          : 'We could not send that. Please try again, or WhatsApp us on <a href="https://wa.me/' + esc(SITE.whatsapp) + '">' + esc(SITE.phone) + '</a>.');
       });
     });
   }
+
+  /* ---------- Floating WhatsApp button ----------
+     Shown on every page except Contact, where the WhatsApp
+     number in the details list already does the job. */
+  (function () {
+    if (typeof SITE === 'undefined' || !SITE.whatsapp) return;
+    var path = window.location.pathname.replace(/\/+$/, '');
+    if (/\/contact$/.test(path) || /contact\.html$/.test(path)) return;
+
+    var href = 'https://wa.me/' + SITE.whatsapp +
+      (SITE.whatsappMessage ? '?text=' + encodeURIComponent(SITE.whatsappMessage) : '');
+
+    var a = document.createElement('a');
+    a.className = 'wa-fab';
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Message Open Homes on WhatsApp');
+    a.innerHTML =
+      '<span class="wa-ico" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" fill="currentColor">' +
+        '<path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.38-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>' +
+        '<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.13h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 01-1.25-4.36c0-4.54 3.7-8.23 8.24-8.23a8.18 8.18 0 015.82 2.42 8.18 8.18 0 012.41 5.82c0 4.54-3.69 8.23-8.23 8.23z"/>' +
+        '</svg>' +
+      '</span>' +
+      '<span class="wa-label">WhatsApp us</span>';
+    document.body.appendChild(a);
+  })();
 
   /* ---------- Year ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });

@@ -22,10 +22,13 @@ const SITE = {
   tagline: "Beautiful Homes. Built Openly.",
 
   // ⚠️ REPLACE THESE WITH REAL DETAILS BEFORE LAUNCH
-  phone:        "+91 00000 00000",
-  phoneLink:    "+910000000000",          // digits only, with country code
-  whatsapp:     "910000000000",           // digits only, no + sign
+  phone:        "+91 95827 81901",
+  phoneLink:    "+919582781901",           // digits only, with country code
+  whatsapp:     "919582781901",            // digits only, no + sign
   email:        "hello@openhomes.co.in",
+
+  // Message pre-filled when someone taps the WhatsApp button
+  whatsappMessage: "Hi Open Homes, I would like to discuss interiors for my home.",
 
   serviceArea:  "Ghaziabad and selected parts of Delhi NCR",
   hours:        "Mon–Sat, 10:00–19:00 IST",
@@ -36,7 +39,7 @@ const SITE = {
   linkedin:  "",
 
   // Paste your Google Apps Script Web App URL here (see docs/form-setup.md)
-  formEndpoint: "",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbzFhPc_3HhcU4E0LPW5a-q_Ye9dD8TnWInrne8bs3yjfcWXfGu2de1k-PJ8WVxhF3fxEA/exec",
 
   // Founders photo lives at /assets/img/founders.jpg
   // Replace that file, keeping the same name, to change it.
