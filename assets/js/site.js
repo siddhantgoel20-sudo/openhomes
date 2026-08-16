@@ -52,12 +52,6 @@
       }
       if (!el.hasAttribute('data-href-only')) el.textContent = v;
     });
-    $$('[data-portrait]').forEach(function (el) {
-      var src = (SITE.images || {})[el.getAttribute('data-portrait')];
-      if (!src) return;
-      var alt = el.getAttribute('data-alt') || '';
-      el.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">';
-    });
     $$('[data-social]').forEach(function (el) {
       var v = SITE[el.getAttribute('data-social')];
       if (!v) { el.style.display = 'none'; } else { el.href = v; }

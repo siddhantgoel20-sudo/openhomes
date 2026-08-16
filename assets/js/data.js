@@ -38,11 +38,8 @@ const SITE = {
   // Paste your Google Apps Script Web App URL here (see docs/form-setup.md)
   formEndpoint: "",
 
-  // Portrait images. Replace the file in /assets/img/ keeping the same name.
-  images: {
-    founderGaurav:   "/assets/img/founder-gaurav.jpg",
-    founderSiddhant: "/assets/img/founder-siddhant.jpg"
-  }
+  // Founders photo lives at /assets/img/founders.jpg
+  // Replace that file, keeping the same name, to change it.
 };
 
 /* ---------------------------------------------------------
