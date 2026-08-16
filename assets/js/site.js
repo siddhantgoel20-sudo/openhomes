@@ -186,24 +186,6 @@
       '</button>';
   }
 
-  function designCard(d) {
-    return '' +
-      '<button class="card rv" type="button" data-open-design="' + esc(d.slug) + '">' +
-        cardImg(d, 'Photography to follow') +
-        '<div class="card-body">' +
-          '<span class="status" data-s="' + esc(d.status) + '">' + esc(d.status) + '</span>' +
-          '<h3>' + esc(d.title) + '</h3>' +
-          (d.description ? '<p class="sum">' + esc(d.description) + '</p>' : '') +
-          '<ul class="meta">' +
-            metaRow('Space', d.space) +
-            metaRow('Style', d.style) +
-            metaRow('Suits', d.homeType) +
-            metaRow('Package', d.package) +
-          '</ul>' +
-        '</div>' +
-      '</button>';
-  }
-
   function renderInto(sel, items, tpl, emptyHTML) {
     var host = $(sel);
     if (!host) return;
@@ -216,16 +198,10 @@
     '<p>We are photographing recently completed rooms. In the meantime we are happy to walk you through the work directly.</p>' +
     '<a class="btn" href="/contact/">Contact us</a></div>';
 
-  var emptyDesigns = '<div class="empty"><h3>The library is being built</h3>' +
-    '<p>We are adding design ideas across living rooms, kitchens, wardrobes and bathrooms. Tell us what you have in mind and we will send references.</p>' +
-    '<a class="btn" href="/contact/">Contact us</a></div>';
-
   var activeWorks   = (typeof WORKS   !== 'undefined' ? WORKS   : []).filter(function (w) { return w.active; });
-  var activeDesigns = (typeof DESIGNS !== 'undefined' ? DESIGNS : []).filter(function (d) { return d.active; });
 
   renderInto('[data-works-featured]', activeWorks.filter(function (w) { return w.featured; }).slice(0, 3), workCard, emptyWorks);
   renderInto('[data-works-all]', activeWorks, workCard, emptyWorks);
-  renderInto('[data-designs-all]', activeDesigns, designCard, emptyDesigns);
 
   /* ---------- Filters ---------- */
   function buildFilters(hostSel, gridSel, items, keyFn, tpl) {
@@ -251,9 +227,6 @@
 
   buildFilters('[data-work-filters]', '[data-works-all]', activeWorks,
     function (w) { return [w.space, w.homeType].filter(Boolean); }, workCard);
-
-  buildFilters('[data-design-filters]', '[data-designs-all]', activeDesigns,
-    function (d) { return [d.space, d.style].filter(Boolean); }, designCard);
 
   /* ---------- Modal ---------- */
   var modal = $('#modal'), lastFocus = null;
@@ -317,32 +290,6 @@
             ['Location', w.location], ['Status', w.status]
           ])) +
           '<div class="mblock"><a class="btn" href="/contact/">Discuss work like this</a></div>' +
-        '</div>'
-      );
-      return;
-    }
-
-    var db = e.target.closest('[data-open-design]');
-    if (db) {
-      var d = activeDesigns.filter(function (x) { return x.slug === db.getAttribute('data-open-design'); })[0];
-      if (!d) return;
-      var q = '/contact/?design=' + encodeURIComponent(d.title);
-      openModal(
-        '<button class="modal-x" type="button" aria-label="Close">✕</button>' +
-        '<div class="modal-hd">' +
-          '<span class="eyebrow on-dark">' + esc(d.space) + ' · ' + esc(d.status) + '</span>' +
-          '<h2>' + esc(d.title) + '</h2>' +
-          (d.description ? '<p>' + esc(d.description) + '</p>' : '') +
-        '</div>' +
-        '<div class="modal-bd">' +
-          block('Details', factsList([
-            ['Space', d.space], ['Style', d.style], ['Suits', d.homeType],
-            ['Indicative package', d.package], ['Sourcing route', d.sourcing], ['Status', d.status]
-          ])) +
-          block('Key materials', chips(d.materials)) +
-          block('What can be adapted', chips(d.adaptable, true)) +
-          '<div class="mblock"><p class="note">This design is inspiration, not a fixed product. It will be adapted to the dimensions and requirements of your home.</p></div>' +
-          '<div class="mblock"><a class="btn" href="' + q + '">Adapt this design</a></div>' +
         '</div>'
       );
     }
@@ -425,14 +372,6 @@
   /* ---------- Contact form ---------- */
   var form = $('#enquiry');
   if (form) {
-    // Prefill from ?design=
-    var params = new URLSearchParams(window.location.search);
-    var design = params.get('design');
-    if (design) {
-      var msg = form.querySelector('[name="message"]');
-      if (msg && !msg.value) msg.value = 'I am interested in adapting this design: ' + design;
-    }
-
     var statusBox = $('#formStatus');
     var doneBox   = $('#formDone');
 

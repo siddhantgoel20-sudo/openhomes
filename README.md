@@ -78,12 +78,6 @@ Filters on the Work page appear automatically once there are 4+ projects.
 
 ---
 
-## Add a Design Library entry
-
-Same file, `DESIGNS` block. Same rules. `status` is `"Reference"`, `"Concept"` or `"Executed"`.
-
----
-
 ## Change the hero showcase (the fading images)
 
 `assets/js/data.js` → the `SHOWCASE` block.
@@ -141,7 +135,6 @@ Until that's done, the form shows a clear message asking people to call or Whats
 /                     index.html          Homepage
 /about/               index.html          About Us
 /work/                index.html          Our Work
-/design-library/      index.html          Design Library
 /contact/             index.html          Contact Us
 /assets/css/          style.css           All styling: design tokens at the top
 /assets/js/           data.js             ← ALL CONTENT LIVES HERE
